@@ -6,18 +6,19 @@ This document provides **system architecture** and **schemas** for PIE.
 
 ```mermaid
 flowchart LR
-  U[Users\nSRE / DevSecOps / Incident Manager] -->|Browser| FE[PIE Web UI]
-  U -->|API clients| API[PIE API]
+  U["Users: SRE / DevSecOps / Incident Manager"] -->|Browser| FE["PIE Web UI"]
+  U -->|API clients| API["PIE API"]
 
   FE --> API
-  API --> DB[(PostgreSQL)]
-  API --> OBJ[(Object Storage\nReports/Attachments)]
-  API --> IDP[SSO / OIDC Provider]
+  API --> DB[("PostgreSQL")]
+  API --> OBJ[("Object Storage: Reports/Attachments")]
+  API --> IDP["SSO / OIDC Provider"]
 
-  API --> TICKET[Jira / GitLab Issues / Linear]
-  API --> SCM[GitHub / GitLab]
-  API --> OBS[Observability\nLogs/Metrics/Traces]
-  API --> EVID[Evidence Sources\nSIEM, Monitoring, Cloud Logs]
+  API --> TICKET["Jira / GitLab Issues / Linear"]
+  API --> SCM["GitHub / GitLab"]
+  API --> OBS["Observability: Logs/Metrics/Traces"]
+  API --> EVID["Evidence Sources: SIEM, Monitoring, Cloud Logs"]
+
 ```
 
 ### Notes
@@ -31,22 +32,22 @@ flowchart LR
 ```mermaid
 flowchart TB
   subgraph Client
-    FE[Next.js Web UI]
+    FE["Next.js Web UI"]
   end
 
   subgraph Platform
-    API[FastAPI Service]
-    WQ[Worker / Background Jobs\n(optional in MVP)]
-    DB[(PostgreSQL)]
-    OBJ[(S3/Blob Storage)]
-    CACHE[(Redis\noptional)]
+    API["FastAPI Service"]
+    WQ["Worker / Background Jobs - optional in MVP"]
+    DB[("PostgreSQL")]
+    OBJ[("S3 / Blob Storage")]
+    CACHE[("Redis - optional")]
   end
 
   subgraph Integrations
-    IDP[OIDC / SSO]
-    SCM[GitHub/GitLab]
-    TICKET[Jira/Linear]
-    OTEL[OpenTelemetry Collector]
+    IDP["OIDC / SSO"]
+    SCM["GitHub / GitLab"]
+    TICKET["Jira / Linear"]
+    OTEL["OpenTelemetry Collector"]
   end
 
   FE -->|HTTPS| API
@@ -58,6 +59,7 @@ flowchart TB
   API --> SCM
   API --> TICKET
   API --> OTEL
+
 ```
 
 ### MVP deployment simplification
